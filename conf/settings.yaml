@@ -1,0 +1,35 @@
+
+app:
+  name: PDF订书机
+  version: 1.0.0
+
+
+auth:
+  secret: saldkfjs8erlwe8123krweesdflvncx88w43lksdfi8
+
+
+ocr:
+  type: paddle_ocr_local
+#  params: # 字段动态【根据type来调整】
+#    det_model_name: PP-OCRv5_server_det
+#    rec_model_name: PP-OCRv5_server_rec
+#    det_model_dir: ./models/server_det
+#    rec_model_dir: ./models/server_rec
+
+
+fix_rule:
+  image:
+    - "k > 0.6 ? [0.4, 0, 0, 1] : null"
+    - "((c < 0.19 and m < 0.19 and y < 0.19) and k == 0) ? [0.4, 0, 0, 1] : null"
+  text:
+    - "(c < 0.3 and k > 0.6) ? {'c': 0.4, 'k': 1} : null"
+    - "k > 0.6 ? [0.4, 0, 0, 1] : null"
+  stream:
+    - "(c < 0.3 and k > 0.6) ? {'c': 0.4, 'k': 1} : null"
+    - "k > 0.6 ? [0.4, 0, 0, 1] : null"
+
+
+logging:
+  level: DEBUG
+  file: pdf_stapler.{time:YYYY-MM-DD}.log
+

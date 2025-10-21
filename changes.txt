@@ -1,0 +1,27 @@
+Change Log
+==========
+
+#### 20250920
+1. 图片压缩
+1.2 颜色选择[配置自动选择CMYK配方]
+  ~ mutil
+   ~ [0-1][0-1][0-1][0-1] condition mutil
+   ~ [0.4 0 0 1] result
+
+   - image
+      - cond1 result
+      - cond2 result
+      - cond3 result
+   - stream
+      - cond1 result
+      - cond2 result
+      - cond3 result
+   - text
+      - cond1 result
+      - cond2 result
+      - cond3 result
+
+2. OCR本地化【水平/水平180识别】
+3. 文件夹批处理输出
+
+
